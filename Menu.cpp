@@ -66,14 +66,17 @@ int Menu::show(GameConfig& config) {
 
         int c = getch();
         switch(c) {
+            case 119:
             case KEY_UP:
                 if(highlight > 0)
                     highlight--;
                 break;
+            case 115:
             case KEY_DOWN:
                 if(highlight < n_choices - 1)
                     highlight++;
                 break;
+            case 32:
             case 10: // Enter
                 if (highlight == 0) return 1;
                 if (highlight == 1) return 2;
@@ -103,8 +106,8 @@ void Menu::showConfig(GameConfig& config) {
     };
     
     // Lista de chars disponiveis para escolha
-    const char availableChars[] = "O0@#ox*+$.";
-    const int n_chars = 10;
+    const char availableChars[] = "O0@#ox*+$.§«»¤°ºŧŋħđłæøþĸµ";
+    const int n_chars = 22;
     
     // Cores disponiveis (1..7)
     // 1:RED, 2:GREEN, 3:YELLOW, 4:BLUE, 5:MAGENTA, 6:CYAN, 7:WHITE

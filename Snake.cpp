@@ -2,6 +2,7 @@
 
 Snake::Snake(int startX, int startY) {
     head = {startX, startY};
+    head2 = {startX, startY+1};
     dir = STOP;
     tail.clear();
 }
@@ -54,7 +55,7 @@ bool Snake::checkSelfCollision() {
 
 bool Snake::checkBoundaryCollision(int width, int height) {
     // if (head.x < 0 || head.x >= width || head.y < 0 || head.y >= height)
-    if (head.x < 0  || head.y < 0 )
+    if (head.x < 0  || head.y < 0 || head.y >= height)
         return true;
     return false;
 }

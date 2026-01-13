@@ -10,6 +10,7 @@ private:
     Snake snake;
     Point food;
     std::vector<Point> obstacles;
+    std::vector<Point> foods;
     int score;
     int level;
     bool gameOver;

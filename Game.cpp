@@ -30,6 +30,7 @@ void Game::createObstacles() {
 
 void Game::spawnFood() {
     food = { rand() % (width - 2) + 1, rand() % (height - 2) + 1 };
+    // foods.push_back(food);
 }
 
 void Game::processInput() {
@@ -63,23 +64,31 @@ void Game::update() {
     if (snake.head.x == food.x && snake.head.y == food.y) {
         score += 10;
         spawnFood();
+
         snake.grow();
+        spawnFood();
     }
+    //condição para nivel 1
+    if(snake.head.x > width + 1) snake.head.x = snake.head.x - width -1;
+    if(snake.head.x < 0) snake.head.x = snake.head.x + width + 1;    
+    // if(snake.head.y > height + 1) snake.head.y = snake.head.y - height -1;
+    // if(snake.head.y < 0) snake.head.y = snake.head.y + height + 1;
+
 }
 
 void Game::render() {
     clear();
 
     // Bordas (Branco padrao ou cor especifica)
-    attron(COLOR_PAIR(7)); // Branco
+    attron(COLOR_PAIR(4)); // Branco
     for (int i = 0; i <= width * 2; i++)
         mvaddch(0, i, '#');
     for (int i = 0; i <= width * 2; i++)
         mvaddch(height + 1, i, '#');
         
     for (int y = 0; y < height; y++) {
-        mvaddch(y + 1, 0, '#');
-        mvaddch(y + 1, width * 2, '#');
+        mvaddch(y + 1, 0, 'ł');
+        mvaddch(y + 1, width * 2, ' ');
     }
     attroff(COLOR_PAIR(7));
 

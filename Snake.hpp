@@ -12,6 +12,7 @@ private:
 
 public:
     Point head;
+    Point head2;
     std::vector<Point> tail;
     Direction dir;
 
